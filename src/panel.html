@@ -1,0 +1,48 @@
+<button id="launch" title="筛选当前歌单（Ctrl + Alt + F）" hidden><i data-icon="tune"></i>只听</button>
+<div id="veil" hidden>
+  <section role="dialog" aria-modal="true" aria-labelledby="heading">
+    <header>
+      <div class="disc"><i></i></div>
+      <div class="grow"><h1 id="heading">只听</h1><div id="source">正在读取歌单…</div></div>
+      <button id="reset" class="bare"><i data-icon="undo"></i>重置</button>
+      <button id="close" class="square" aria-label="关闭"><i data-icon="close"></i></button>
+    </header>
+    <div id="notice" role="status" hidden></div>
+    <div id="wait" role="status"><span id="waiting">正在读取完整歌单…</span><button id="retry" hidden>重新读取</button></div>
+    <main id="main" hidden>
+      <aside>
+        <div class="line"><h2>歌手</h2><button class="link" id="all">全部歌手</button></div>
+        <label class="search"><i data-icon="search"></i><input type="search" id="artist" placeholder="搜索歌手或别名" aria-label="搜索歌手或别名"></label>
+        <label class="solo"><input type="checkbox" id="solo">仅独唱<span id="picked"></span></label>
+        <div class="scroll" id="people"></div>
+      </aside>
+      <article>
+        <div class="line">
+          <h2>播放预览 <span id="count"></span></h2>
+          <div class="line tools">
+            <select id="order" aria-label="排序方式">
+              <option value="original">歌单原序</option><option value="reverse">歌单倒序</option>
+              <option value="title">按歌名</option><option value="album">按专辑</option>
+              <option value="duration">时长从短到长</option><option value="shuffle">随机顺序</option>
+              <option value="manual" disabled>手动排序</option>
+            </select>
+            <button id="shuffle"><i data-icon="shuffle"></i>打乱</button>
+          </div>
+        </div>
+        <div class="line filter">
+          <label class="search grow"><i data-icon="search"></i><input id="query" type="search" placeholder="筛选歌名或专辑" aria-label="筛选歌名或专辑"></label>
+          <button id="more" aria-expanded="false"><i data-icon="tune"></i><span>语种 / 曲风</span></button>
+        </div>
+        <div id="tags" hidden></div>
+        <div id="active" hidden></div>
+        <div class="line caption"><span>拖动歌曲调整顺序</span><button id="restore" class="link" hidden></button></div>
+        <div class="scroll" id="tracks" aria-label="预览歌曲"></div>
+      </article>
+    </main>
+    <footer>
+      <strong class="grow" id="summary" role="status"></strong>
+      <button id="next" disabled title="排在当前歌曲后，已在队列的歌曲由网易云去重"><i data-icon="next"></i>接下来播</button>
+      <button id="play" class="primary" disabled title="替换当前播放队列，按预览顺序开始播放"><i data-icon="play"></i>替换并播放</button>
+    </footer>
+  </section>
+</div>

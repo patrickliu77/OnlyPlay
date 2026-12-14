@@ -1,0 +1,12 @@
+{
+  "name": "onlyplay",
+  "version": "1.0.1",
+  "private": true,
+  "scripts": {
+    "build": "python tools/build.py",
+    "test": "node --test tests/*.test.cjs",
+    "test:ui": "node tests/browser.cjs",
+    "test:client": "node tests/client.cjs"
+  },
+  "devDependencies": { "playwright-core": "1.63.0" }
+}
