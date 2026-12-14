@@ -1,0 +1,25 @@
+name: Check macOS package
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  mac:
+    runs-on: macos-15
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: Build and check the distributed Mac ZIP with BetterNCM for Mac
+        run: |
+          python3 tools/build.py
+          node tests/mac-loader.mjs
+      - name: Check both plugins and the preview in Chromium
+        run: |
+          npm ci --ignore-scripts
+          npx --no-install playwright-core install chromium
+          npm test
+          npm run test:ui

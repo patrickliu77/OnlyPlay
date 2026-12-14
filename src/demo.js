@@ -12,10 +12,15 @@ songs.forEach((s,i) => {
   tagSongMapping[['流行','独立','摇滚'][i%3]].push(s.id);
 });
 const tagData = {tagSongMapping,tagList:[{categoryName:'语种',tags:['国语','英语']},{categoryName:'曲风',tags:['流行','独立','摇滚']}]};
+const demoPlaying = {playingMode:'playOrder'};
 const demoClient = {
-  demo:true, state:() => ({playing:{playingMode:'playOrder'}}),
+  demo:true, state:() => ({playing:demoPlaying}),
   load:async () => ({name:'我喜欢的音乐', total:songs.length,songs,tagData}),
-  send:async (_,rows,replace) => '模拟' + (replace?'替换':'加入') + '了 ' + rows.length + ' 首'
+  send:async (_,rows,replace,startIndex = null) => {
+    if (replace) demoPlaying.curPlaying = {resourceId:rows[startIndex ?? 0].id};
+    if (startIndex !== null) return '模拟播放《' + rows[startIndex].name + '》，共 ' + rows.length + ' 首';
+    return '模拟' + (replace?'替换':'加入') + '了 ' + rows.length + ' 首';
+  }
 };
 window.__onlyPlayPanel = mount(() => demoClient);
 document.getElementById('onlyplay-root').shadowRoot.getElementById('heading').textContent = '只听（离线演示）';

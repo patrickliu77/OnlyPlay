@@ -70,6 +70,17 @@ test('never submit stale playlist, changed account, room, unsupported mode or em
     assert.equal(dispatched,0);
   }
 });
+test('row playback rejects an invalid start or a stale account before changing the queue', async()=>{
+  const {state,songs}=sample();
+  const source=snapshot(state);
+  let calls=0;
+  const client=new Client({getStore:()=>state,getDispatch:()=>()=>calls++});
+  for(const index of [-1,5,0.5,'0']) await assert.rejects(client.send(source,songs,true,index));
+  await assert.rejects(client.send(source,songs,false,1));
+  state.host.uid='2';
+  await assert.rejects(client.send(source,songs,true,1));
+  assert.equal(calls,0);
+});
 test('self-created and followed playlists never inherit liked tags from a previous page',()=>{
   const {state}=sample();
   const page=state['page:playlist'];

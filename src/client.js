@@ -8,7 +8,7 @@ function withTimeout(promise, message, ms = 16000) {
   ]).finally(() => clearTimeout(timer));
 }
 
-// The Windows 3.1 renderer uses webpack 4. Only inspect modules already loaded
+// Both desktop 3.1 renderers use webpack 4. Only inspect modules already loaded
 // by the client, matching the service's methods rather than a build-specific ID.
 function runtime(win) {
   const chunks = win.webpackJsonp;
@@ -39,7 +39,7 @@ function connectClient(win) {
   const req = runtime(win);
   const dva = findService(req, 'getDispatch', v => typeof v.getStore === 'function' &&
     typeof v.getDispatch === 'function' && typeof v.getHistory === 'function');
-  if (!dva) throw new Error('未找到网易云的歌单接口。请确认 Windows 客户端版本及 BetterNCM 加载状态。');
+  if (!dva) throw new Error('未找到网易云的歌单接口。请检查客户端版本及 BetterNCM 加载状态。');
   return new Client(dva, req);
 }
 
@@ -76,12 +76,17 @@ function snapshot(state) {
   };
 }
 
-function queueAction(source, songs, replace) {
+function queueAction(source, songs, replace, startIndex = null) {
   const from = {
     scene: 'playlist', text: source.name, href: '/playlist/' + source.id,
     listData: songs.slice(), trialMode: source.liked ? 43 : undefined
   };
   if (!replace) from.selectedData = from.listData;
+  if (startIndex !== null) {
+    // Use the native playAll start position. Keep earlier rows for Previous.
+    from.listDataIndex = startIndex;
+    from.assignedPlayId = songs[startIndex].id;
+  }
   return {
     type: 'async:action/doAction',
     payload: {
@@ -138,7 +143,10 @@ class Client {
     this.check(source);
     return data;
   }
-  async send(source, songs, replace) {
+  async send(source, songs, replace, startIndex = null) {
+    if (startIndex !== null && (!replace || !Number.isInteger(startIndex) || !songs[startIndex])) {
+      throw new Error('这首歌已经不在预览里了，请重新选择。');
+    }
     const current = this.check(source);
     const state = this.state();
     const mode = state.playing?.playingMode;
@@ -167,17 +175,21 @@ class Client {
     if (!replace && latest.playing.curPlaying?.resourceId !== now?.resourceId) {
       throw new Error('播放已切歌，请确认当前歌曲后再点「接下来播」。');
     }
-    await withTimeout(this.dispatch(queueAction(current, list, replace)), '客户端尚未响应，请先检查播放队列。');
+    await withTimeout(this.dispatch(queueAction(current, list, replace, startIndex)), '客户端尚未响应，请先检查播放队列。');
     // doAction hands off to an asynchronous playback effect. Verify the list
     // before reporting success, without retrying a potentially destructive play.
     for (let i = 0; i < 45; i++) {
-      const after = this.state().playingList?.curPlayingList;
-      if (Array.isArray(after) && after !== before) {
+      const updated = this.state();
+      const after = updated.playingList?.curPlayingList;
+      const playing = updated.playing?.curPlaying;
+      const atTarget = startIndex === null || String(playing?.resourceId) === String(list[startIndex].id);
+      if (Array.isArray(after) && atTarget && (after !== before || (startIndex !== null && now !== playing))) {
         const ids = after.map(x => String(x.resourceId));
         const offset = replace || !now ? 0 : ids.indexOf(String(now.resourceId)) + 1;
         const actual = ids.slice(offset, offset + list.length);
         if (actual.every((id,i) => String(list[i].id) === id) && actual.length === list.length &&
             (!replace || ids.length === list.length)) {
+          if (startIndex !== null) return '已从第 ' + (startIndex + 1) + ' 首开始播放，共 ' + list.length + ' 首';
           return (replace ? '已替换队列，共 ' : '已加入队列，共 ') + list.length + ' 首' +
             (list.length !== items.length ? '，已跳过当前歌曲' : '');
         }

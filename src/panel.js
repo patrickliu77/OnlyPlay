@@ -1,3 +1,4 @@
+const shortcut = isMac ? '⌘ + ⌥ + F' : 'Ctrl + Alt + F';
 const paths = {
   close:'M6 6l12 12M18 6L6 18', undo:'M3 5v6h6M3 11a9 9 0 1 1 2.2 7',
   search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6',
@@ -39,10 +40,21 @@ function mount(connect) {
   root.innerHTML = '<style>' + STYLE + '</style>' + PANEL;
   document.body.append(host);
   const $ = id => root.getElementById(id);
+  $('launch').title = '筛选当前歌单（' + shortcut + '）';
   for (const el of root.querySelectorAll('[data-icon]')) el.replaceWith(icon(el.dataset.icon));
   let client, source, selection, groups, results = [], opening = 0, busy = false, dragging;
   const pageSize = 80;
   let artistLimit, songLimit;
+  let playingId = '';
+  const rendered = new Map();
+  function syncPlaying() {
+    if (!selection || $('veil').hidden) return;
+    const id = String(client.state()?.playing?.curPlaying?.resourceId ?? '');
+    if (playingId === id) return;
+    rendered.get(playingId)?.removeAttribute('aria-current');
+    playingId = id;
+    rendered.get(id)?.setAttribute('aria-current','true');
+  }
   function notice(text) {
     $('notice').hidden = !text;
     $('notice').textContent = text || '';
@@ -88,6 +100,8 @@ function mount(connect) {
     const list = $('tracks');
     const scroll = reset ? 0 : list.scrollTop;
     if (reset) songLimit = pageSize;
+    rendered.clear();
+    syncPlaying();
     list.replaceChildren();
     const move = (i,j) => {
       selection.move(results[i],results[j]);
@@ -100,6 +114,7 @@ function mount(connect) {
         const row = element('div','track');
         row.draggable = true;
         row.ondragstart = e => {
+          if (busy || e.target.closest('button')) { e.preventDefault(); return; }
           dragging = i;
           e.dataTransfer.effectAllowed = 'move';
           e.dataTransfer.setData('text/plain',String(i));
@@ -132,7 +147,15 @@ function mount(connect) {
           selection.excluded.add(String(song.id));
           showRows(false);
         },'close'));
-        row.append(element('span','rank',String(i+1).padStart(2,'0')),info,
+        const play = btn('rank','从《' + title + '》开始播放，替换当前队列',() => send(true,i));
+        play.append(element('span','position',String(i+1).padStart(2,'0')),icon('play'));
+        // A press on the play button must never begin dragging its parent row.
+        play.onmousedown = () => { row.draggable = false; };
+        play.onmouseup = play.onmouseleave = () => { row.draggable = true; };
+        const key = String(song.id);
+        rendered.set(key,row);
+        if (playingId === key) row.setAttribute('aria-current','true');
+        row.append(play,info,
           element('span','time',duration(song.duration || song.dt || 0)),actions);
         frag.append(row);
       }
@@ -272,12 +295,13 @@ function mount(connect) {
     ++opening;
     $('veil').hidden = true;
     selection = source = groups = null;
+    rendered.clear();
     results = [];
     for (const id of ['people','tracks','tags','active']) $(id).replaceChildren();
     $('people').onscroll = $('tracks').onscroll = null;
     updateLauncher();
   }
-  async function send(replace) {
+  async function send(replace, startIndex = null) {
     if (busy || !selection || !results.length) return;
     const ticket = opening;
     busy = true;
@@ -286,11 +310,13 @@ function mount(connect) {
     $('summary').removeAttribute('title');
     if (!source.missing) notice('');
     root.activeElement?.blur();
+    $('main').inert = true;
     $('main').style.pointerEvents = 'none';
     $('summary').textContent = '等待网易云确认…';
     try {
-      const msg = await client.send(source,results.slice(),replace);
+      const msg = await client.send(source,results.slice(),replace,startIndex);
       if (ticket === opening) {
+        syncPlaying();
         $('summary').classList.add('good');
         $('summary').textContent = msg;
         $('summary').title = msg;
@@ -303,6 +329,7 @@ function mount(connect) {
       }
     } finally {
       busy = false;
+      $('main').inert = false;
       $('main').style.pointerEvents = '';
       setButtons();
     }
@@ -345,7 +372,7 @@ function mount(connect) {
   $('play').onclick = () => send(true);
   $('next').onclick = () => send(false);
   function keyboard(e) {
-    if (e.ctrlKey && e.altKey && e.code === 'KeyF' && !e.repeat) {
+    if ((isMac ? e.metaKey : e.ctrlKey) && e.altKey && e.code === 'KeyF' && !e.repeat) {
       e.preventDefault();
       e.stopPropagation();
       if ($('veil').hidden) open(); else close();
@@ -363,6 +390,7 @@ function mount(connect) {
     }
   }
   function updateLauncher() {
+    syncPlaying();
     const page = document.querySelector('#page_mine_like_music,#page_pc_songlist');
     $('launch').hidden = !$('veil').hidden || !page || !page.getClientRects().length;
   }

@@ -35,13 +35,13 @@ function start() {
   if (window.__onlyPlayPanel) window.__onlyPlayPanel.destroy();
   let bridge;
   const panel = mount(() => bridge || (bridge = connectClient(window)));
-  const undoToolbar = restoreToolbar();
+  const undoToolbar = isMac ? () => {} : restoreToolbar();
   window.__onlyPlayPanel = {...panel,destroy() { undoToolbar(); panel.destroy(); }};
 }
 plugin.onLoad(start);
 plugin.onConfig(() => {
   const card = element('div','');
   card.style.cssText = 'padding:18px;font-size:14px;line-height:1.9';
-  card.textContent = '在红心、自建或收藏歌单页面，点击右下角的「只听」，也可按 Ctrl + Alt + F。按 Esc 收起。';
+  card.textContent = '打开歌单，点击右下角的「只听」或按 ' + shortcut + '。把鼠标移到歌曲上，点左边的播放键就能从这首开始。按 Esc 收起。';
   return card;
 });
