@@ -2,46 +2,62 @@
 
 简体中文 ｜ [English](README.en.md)
 
-给 Windows 版网易云音乐写的一个 [BetterNCM](https://github.com/std-microblock/chromatic/releases/tag/1.3.4) 插件。
+给网易云音乐写的一个小插件，Windows 和 macOS 都能装。
 
-我有时想把「我喜欢的音乐」里某个歌手的歌挑出来，打乱了听。偶尔还想自己挑第一首，剩下的再随机。
+有时候打开「我喜欢的音乐」，我就想听里面某个歌手的那几首。最好能打乱了听，不过第一首嘛，我还是想自己挑。
 
-歌都点过红心了，总觉得没必要再给每个歌手建个歌单。于是就有了「只听」。
+也想过给每个歌手建个歌单。可这么一来，以后每点一次红心，还得记着往歌单里加一次。嫌麻烦，就写了「只听」。
 
-选好歌手，点一下「打乱」，再把想先听的那首拖到最上面就行了。自建和收藏的歌单也能这么用，原歌单的顺序和红心都不会变。
+现在选好歌手，点一下「打乱」，把想先听的那首拖到最上面就行。要是翻到一半突然想听某首，鼠标移过去，点左边的播放键就能听。自建和收藏的歌单也能用，原歌单和红心都不会变。
 
-**[下载 Windows 压缩包](https://github.com/patrickliu77/OnlyPlay/releases/download/v1.0.1/OnlyPlay-1.0.1-Windows.zip)** ｜ [单独下载插件](https://github.com/patrickliu77/OnlyPlay/releases/download/v1.0.1/OnlyPlay-1.0.1.plugin) ｜ [历史版本](https://github.com/patrickliu77/OnlyPlay/releases)
+## 下载
 
-[安装](#安装) ｜ [图文教程](#使用教程) ｜ [界面截图](docs/onlyplay.png) ｜ [常见问题](#常见问题)
+| 只听 1.1.0 | 第一次用，带离线演示和安装说明 | 已装插件管理器，只下插件 |
+| --- | --- | --- |
+| Windows | [下载 Windows 版](https://github.com/patrickliu77/OnlyPlay/releases/download/v1.1.0/OnlyPlay-1.1.0-Windows.zip) | [Windows 插件](https://github.com/patrickliu77/OnlyPlay/releases/download/v1.1.0/OnlyPlay-1.1.0.plugin) |
+| macOS（测试版） | [下载 Mac 版](https://github.com/patrickliu77/OnlyPlay/releases/download/v1.1.0/OnlyPlay-1.1.0-macOS.zip) | [Mac 插件](https://github.com/patrickliu77/OnlyPlay/releases/download/v1.1.0/OnlyPlay-1.1.0-macOS.plugin) |
+
+[安装](#安装) ｜ [图文教程](#使用教程) ｜ [完整截图](docs/onlyplay.png) ｜ [常见问题](#常见问题) ｜ [历史版本](https://github.com/patrickliu77/OnlyPlay/releases)
 
 ## 先试一下
 
-下载并解压 Windows 压缩包，双击 `Preview.html` 就能在浏览器里试用，不用安装 BetterNCM 或登录网易云音乐。演示用的是虚构歌单，点播放也不会出声，更不会改动你的播放队列。
+解压后双击 `Preview.html`，就能在浏览器里试用。里面是张虚构的歌单，不用登录，也不用装插件。点播放能看到选中了哪首歌，听不到声音是正常的。
 
 ## 安装
 
-已经装了 BetterNCM 的话，单独下载 `.plugin` 文件，从第 2 步开始。
+「只听」是第三方插件，需要通过 BetterNCM 加载。两个系统用的管理器和插件包都不同。下载了 ZIP 包就先解压一次，里面的 `.plugin` 文件直接用。
 
-1. 退出网易云音乐，下载并安装 [BetterNCM](https://github.com/std-microblock/BetterNCM-Installer/releases/tag/1.2.0)，然后重新打开网易云音乐。BetterNCM 是第三方插件管理器，安装时会修改客户端目录里的文件。
+### Windows
+
+1. 已经装好 BetterNCM 的话，从第 2 步开始。第一次装，先退出网易云音乐，下载并运行 [BetterNCM Installer](https://github.com/std-microblock/BetterNCM-Installer/releases/tag/1.2.0)，装好后再打开网易云音乐。安装时会修改客户端目录里的文件。
 2. 在 BetterNCM 里点「打开插件文件夹」，一般是 `C:\betterncm\plugins`。
-3. 把 `OnlyPlay-1.0.1.plugin` 放进去。如果下的是压缩包，解压一次就行，`.plugin` 文件不用再解压或改名。
-4. 回到 BetterNCM，点「重启并重载插件」。
+3. 把 `OnlyPlay-1.1.0.plugin` 放进去，回到 BetterNCM 点「重启并重载插件」。
 
-更新时记得移走旧的 `OnlyPlay.plugin` 或 `OnlyPlay-*.plugin`，只留一份。卸载时把插件移出这个文件夹，重启网易云音乐即可。BetterNCM 可以单独卸载。
+### macOS
+
+Mac 版需要 macOS 11 或更高版本、网易云音乐 3.1.14 及以上的 3.x 客户端，以及 [BetterNCM for Mac](https://github.com/OyangDer/betterncm-mac)。
+
+1. 已经用上 BetterNCM for Mac 的话，从第 2 步开始。第一次装，请先读下方的安全提示，再按项目说明安装 [BetterNCM for Mac](https://github.com/OyangDer/betterncm-mac/releases/tag/v0.1.9)，启动一次。
+2. 按 <kbd>⌘</kbd> + <kbd>Q</kbd> 退出网易云音乐。在访达里按 <kbd>⌘</kbd> + <kbd>Shift</kbd> + <kbd>G</kbd>，粘贴 `~/Library/Application Support/BetterNCM-mac/plugins/`，按回车。
+3. 放入 `OnlyPlay-1.1.0-macOS.plugin`，从「网易云音乐 BetterNCM」（`BetterNCM.app`）启动。右上角的拼图按钮里可以查看「只听」是否启用。
+
+> BetterNCM for Mac 会在本机开启调试端口，同一台 Mac 上的其他程序可能借此访问已登录的网易云账号。安装时还会添加后台登录项，可能更换 Dock 图标并重启网易云。安装前请先看[管理器的安全提示](https://github.com/OyangDer/betterncm-mac#安全提示)。
+
+更新时记得把旧版「只听」移出插件文件夹，只留一份。卸载时移出对应的 `.plugin` 文件，重启客户端即可。
 
 ## 使用教程
 
-拿演示歌单举个例子。今天只听「晴昼」的歌，第一首放《长夏》，剩下的随机播。
+拿演示歌单里的「晴昼」举个例子。今天想听他的歌，尤其是《长夏》。
 
 ### 1. 打开「只听」
 
-打开「我喜欢的音乐」、自建歌单或收藏的歌单，点击**右下角播放条上方**的红色「只听」按钮。
+打开「我喜欢的音乐」、自建歌单或收藏的歌单。看右下角，播放条上方有个红色的「只听」按钮，点它就行。
 
-也可以在网易云音乐窗口里按 <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>F</kbd> 打开面板。再按一次，或者按 <kbd>Esc</kbd> 收起。
+也可以用快捷键打开或收起面板。Windows 按 <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>F</kbd>，Mac 按 <kbd>Command</kbd> + <kbd>Option</kbd> + <kbd>F</kbd>。两边都可以按 <kbd>Esc</kbd> 关闭。
 
-![歌单右下角的红色「只听」按钮，快捷键为 Ctrl + Alt + F](docs/guide-open.png)
+![Windows 歌单右下角的「只听」按钮，快捷键为 Ctrl + Alt + F](docs/guide-open.png)
 
-*上图是按钮位置示意图，下面几张是离线演示的截图。打开 `Preview.html` 会直接进入第 2 步。*
+*上图用 Windows 举例，歌单背景做了简化。下面几张是离线演示的截图。打开 `Preview.html` 会直接进入第 2 步。*
 
 ### 2. 选歌手
 
@@ -54,7 +70,17 @@
 
 也可以同时选好几位歌手。他们参与的歌都会列出来，同一首合唱只出现一次。
 
-### 3. 打乱顺序
+### 3. 从《长夏》开始听
+
+把鼠标移到《长夏》上，这一行会高亮，左边的序号 **03** 会变成播放键。点一下，网易云就从《长夏》开始播，下一首是《时间切片》。
+
+![鼠标移到第三首《长夏》时，这一行高亮，箭头指向左侧出现的播放键](docs/guide-play.png)
+
+**点播放键会用整份预览替换当前播放队列。** 图里这 5 首都会加进去。排在《长夏》前面的两首还在，按「上一首」就能回去听。只把鼠标移上去不会切歌。
+
+### 4. 打乱顺序，再挑第一首
+
+如果想先听《长夏》，剩下的随机播，先别点播放键。
 
 1. 点右上角的「打乱」。对顺序不满意就再点一次。预览里至少要有两首歌才能打乱。
 2. 找到《长夏》，按住这一行拖到最上面。图里它正好排第二，点一下右边的上箭头就行。
@@ -65,16 +91,16 @@
 
 今天不想听哪首，点那一行最右边的 **×** 就能从预览里移除。比如移除了两首，点「恢复移除的 2 首」就能把这两首都加回来。
 
-### 4. 播放
+### 5. 从头播，还是接着播
 
-前面几步都只改了预览。左下角能看到选了几首、能听多久。右下角的两个按钮，区别在于要不要接着听完当前这首。
+排好以后，左下角能看到选了几首、能听多久。想马上听《长夏》，点「替换并播放」。想先听完正在播的那首，点「接下来播」。
 
 ![左下角显示 5 首共 17 分钟。箭头 A 指向「接下来播」，箭头 B 指向「替换并播放」](docs/guide-queue.png)
 
 | 按钮 | 播放方式 |
 | --- | --- |
 | **A　接下来播** | 把选中的歌插到当前这首后面。听完这几首，再接着播原来队列里的歌。 |
-| **B　替换并播放** | 用选中的歌替换当前播放队列，马上从第一首开始播。按上面的例子，第一首就是《长夏》。 |
+| **B　替换并播放** | 用预览替换当前播放队列，从第一首开始播。 |
 
 如果正在听的歌也在预览里，「接下来播」会跳过这一首，免得连听两遍。队列里的其他重复歌曲由网易云处理。队列为空时，网易云可能直接开始播放。
 
@@ -93,7 +119,7 @@
 
 **右下角没有「只听」？**
 
-这个按钮只在歌单页显示。从推荐页或搜索结果点进歌单后还看不到的话，检查一下 `.plugin` 文件的位置，再到 BetterNCM 里点「重启并重载插件」。如果用的是离线演示，按 <kbd>Esc</kbd> 就能看到按钮。
+从推荐页或搜索结果点进一张歌单，按钮才会出现。还是看不到的话，先检查 `.plugin` 文件放对了没有。Windows 上点「重启并重载插件」，Mac 上确认是从 `BetterNCM.app` 启动的。如果用的是离线演示，按 <kbd>Esc</kbd> 就能看到按钮。
 
 **点了「打乱」，为什么网易云显示的是顺序播放？**
 
@@ -115,25 +141,27 @@
 
 ### 问题反馈
 
-遇到其他问题，欢迎[提个 Issue](https://github.com/patrickliu77/OnlyPlay/issues)。带上网易云音乐、BetterNCM 和「只听」的版本号，再说一下在哪一步出了问题，方便我复现。
+遇到其他问题，欢迎[提个 Issue](https://github.com/patrickliu77/OnlyPlay/issues)。带上操作系统、网易云音乐、插件管理器和「只听」的版本号，再说一下在哪一步出了问题，方便我复现。
 
 ## 数据和兼容性
 
 客户端里已有的分类标签，插件会直接读取。点「获取分类」时，插件会通过客户端把当前歌单里的歌曲 ID 发给网易云。「只听」不需要你填写密码或 Cookie，也不会把你的歌单发给我。
 
-「只听」是非官方插件。实机测试用的是网易云音乐 **3.1.45.205680 x64** 和 BetterNCM **1.3.4**。插件用到了网易云音乐的内部接口，客户端更新后可能会失效。
+- Windows 上用网易云音乐 **3.1.45.205680 x64** 和 [BetterNCM 1.3.4](https://github.com/std-microblock/chromatic/releases/tag/1.3.4) 验证了插件加载。
+- Mac 版目前是测试版。已在 [macOS 15（Intel）上跑过打包和界面测试](https://github.com/patrickliu77/OnlyPlay/actions/runs/49388776834)，用 BetterNCM for Mac **0.1.9** 验证了插件包。播放队列用网易云音乐 **3.1.15.3480** 的前端代码和模拟歌曲测过，还没在 Mac 客户端里登录账号实际听歌。
+- 两版都用到了网易云音乐的内部接口，客户端更新后可能会失效。
 
 BetterNCM 负责加载插件，网易云音乐提供歌单、歌曲信息和播放功能。「只听」负责筛选、排序和队列预览，面板用到了自绘 SVG 图标和浏览器原生控件。压缩包里不含网易云音乐客户端、BetterNCM、歌曲或个人账号数据。
 
 ## 从源码构建
 
-使用插件不需要 Python 或 Node.js。自己打包的话，装好 Python 3.9 或更高版本，在项目根目录下运行这条命令即可。
+使用插件不需要 Python 或 Node.js。自己打包的话，装好 Python 3.9 或更高版本，在项目根目录下运行这条命令即可。Mac 上把 `python` 换成 `python3`，下面的 `npm` 和 `npx` 去掉 `.cmd` 后缀。
 
 ```powershell
 python tools/build.py
 ```
 
-打包后，插件、离线演示和 Windows 压缩包都在 `dist/` 目录下。
+打包后，插件、离线演示和 两个系统的压缩包都在 `dist/` 目录下。
 
 打包后就可以跑测试了。这里用的是 Node.js 24 和 Playwright 的 Chromium。
 
@@ -144,6 +172,6 @@ npx.cmd playwright-core install chromium
 node tests/browser.cjs
 ```
 
-另有一个可选的 `node tests/client.cjs`，依赖本机网易云音乐 3.1.45.205680 的特定前端构建。它在内存里用模拟歌曲测试播放队列，不会连接正在运行的网易云音乐。
+如果本机有对应版本的网易云音乐，还可以跑 `node tests/client.cjs`。默认读取 Windows 3.1.45.205680，测试 Mac 3.1.15.3480 时把环境变量 `ONLYPLAY_MAC_PACK` 指向客户端的 `Contents/Resources/resources.pack`。测试在内存里用模拟歌曲验证「接下来播」「替换并播放」和从指定歌曲开始播放，不会改动正在听的队列。
 
-实机测试覆盖了插件加载、三类歌单的读取、分类和排序。「接下来播」和「替换并播放」在隔离环境里测过。
+[Mac 打包测试](https://github.com/patrickliu77/OnlyPlay/actions/workflows/macos.yml) 可以手动运行。测试用临时目录加载插件，不改动已有的 BetterNCM 设置。
